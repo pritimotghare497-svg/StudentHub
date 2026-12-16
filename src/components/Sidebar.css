@@ -1,0 +1,30 @@
+
+.sidebar {
+  width: 240px;
+  min-height: calc(100vh - 65px);
+  background-color: #1e293b;
+  color: white;
+  padding: 25px 20px;
+  flex-shrink: 0;
+}
+
+.sidebar h3 {
+  color: white;
+  margin-bottom: 25px;
+  font-size: 18px;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  padding: 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.sidebar li:hover {
+  background-color: #334155;
+}
