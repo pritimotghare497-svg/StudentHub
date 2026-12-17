@@ -2,38 +2,11 @@
 import { useState } from 'react'
 import './Students.css'
 
-function Students() {
+function Students({ students, setStudents }) {
 
   const [searchTerm, setSearchTerm] = useState('')
   const [showForm, setShowForm] = useState(false)
   const [editingStudentId, setEditingStudentId] = useState(null)
-
-  const [students, setStudents] = useState([
-    {
-      id: 1,
-      name: 'Rahul Sharma',
-      email: 'rahul@gmail.com',
-      phone: '9876543210',
-      course: 'Java',
-      status: 'Active'
-    },
-    {
-      id: 2,
-      name: 'Priya Patil',
-      email: 'priya@gmail.com',
-      phone: '9876543211',
-      course: 'Python',
-      status: 'Active'
-    },
-    {
-      id: 3,
-      name: 'Amit Verma',
-      email: 'amit@gmail.com',
-      phone: '9876543212',
-      course: 'React',
-      status: 'Inactive'
-    }
-  ])
 
   const [formData, setFormData] = useState({
     name: '',
