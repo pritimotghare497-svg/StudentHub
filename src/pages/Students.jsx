@@ -2,10 +2,14 @@
 import { useState } from 'react'
 import './Students.css'
 
-function Students({ students, setStudents }) {
+function Students({
+  students,
+  setStudents,
+  showForm,
+  setShowForm
+}) {
 
   const [searchTerm, setSearchTerm] = useState('')
-  const [showForm, setShowForm] = useState(false)
   const [editingStudentId, setEditingStudentId] = useState(null)
 
   const [formData, setFormData] = useState({
@@ -33,7 +37,7 @@ function Students({ students, setStudents }) {
       ...formData
     }
 
-    setStudents([...students, newStudent])
+    setStudents(prevStudents => [...prevStudents, newStudent])
 
     resetForm()
   }
@@ -54,8 +58,8 @@ function Students({ students, setStudents }) {
   function handleUpdateStudent(e) {
     e.preventDefault()
 
-    setStudents(
-      students.map((student) =>
+    setStudents(prevStudents =>
+      prevStudents.map(student =>
         student.id === editingStudentId
           ? { ...student, ...formData }
           : student
@@ -84,13 +88,13 @@ function Students({ students, setStudents }) {
     )
 
     if (confirmDelete) {
-      setStudents(
-        students.filter((student) => student.id !== id)
+      setStudents(prevStudents =>
+        prevStudents.filter(student => student.id !== id)
       )
     }
   }
 
-  const filteredStudents = students.filter((student) =>
+  const filteredStudents = students.filter(student =>
     student.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     student.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
     student.course.toLowerCase().includes(searchTerm.toLowerCase())
@@ -108,7 +112,15 @@ function Students({ students, setStudents }) {
         <button
           className="add-student-btn"
           onClick={() => {
-            resetForm()
+            setFormData({
+              name: '',
+              email: '',
+              phone: '',
+              course: '',
+              status: 'Active'
+            })
+
+            setEditingStudentId(null)
             setShowForm(true)
           }}
         >
@@ -198,7 +210,7 @@ function Students({ students, setStudents }) {
           type="text"
           placeholder="Search students..."
           value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
+          onChange={e => setSearchTerm(e.target.value)}
         />
       </div>
 
@@ -220,7 +232,7 @@ function Students({ students, setStudents }) {
 
           <tbody>
             {filteredStudents.length > 0 ? (
-              filteredStudents.map((student) => (
+              filteredStudents.map(student => (
                 <tr key={student.id}>
                   <td>{student.id}</td>
                   <td>{student.name}</td>
