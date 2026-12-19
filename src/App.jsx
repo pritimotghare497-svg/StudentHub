@@ -14,24 +14,25 @@ import Navbar from './components/Navbar'
 import Sidebar from './components/Sidebar'
 import Dashboard from './components/Dashboard'
 import Students from './pages/Students'
+import Settings from './pages/Settings'
+import ProfileSettings from './pages/ProfileSettings'
+import InstituteSettings from './pages/InstituteSettings'
+import PreferencesSettings from './pages/PreferencesSettings'
 
 function App() {
 
-  // Load saved students from LocalStorage
+  // Load saved students
   const [students, setStudents] = useState(() => {
-
     try {
       const savedStudents = localStorage.getItem('studenthub_students')
 
       if (savedStudents !== null) {
         return JSON.parse(savedStudents)
       }
-
     } catch (error) {
       console.error('Error loading students:', error)
     }
 
-    // Default students for the first visit
     return [
       {
         id: 1,
@@ -60,7 +61,23 @@ function App() {
     ]
   })
 
-  // Save students whenever the data changes
+  // Load saved theme
+  const [theme, setTheme] = useState(() => {
+    try {
+      const savedPreferences = localStorage.getItem('studenthub_preferences')
+
+      if (savedPreferences) {
+        const preferences = JSON.parse(savedPreferences)
+        return preferences.theme || 'Light'
+      }
+    } catch (error) {
+      console.error('Error loading theme:', error)
+    }
+
+    return 'Light'
+  })
+
+  // Save students
   useEffect(() => {
     localStorage.setItem(
       'studenthub_students',
@@ -68,27 +85,35 @@ function App() {
     )
   }, [students])
 
+  // Apply theme to entire application
+  useEffect(() => {
+    document.documentElement.setAttribute(
+      'data-theme',
+      theme.toLowerCase()
+    )
+  }, [theme])
+
   return (
     <AppLayout
       students={students}
       setStudents={setStudents}
+      theme={theme}
+      setTheme={setTheme}
     />
   )
 }
 
-function AppLayout({ students, setStudents }) {
+function AppLayout({ students, setStudents, theme, setTheme }) {
 
-  const location = useLocation()
   const navigate = useNavigate()
-
-  const showForm = location.pathname === '/students/add'
 
   function handleFormVisibility(shouldShow) {
     navigate(shouldShow ? '/students/add' : '/students')
   }
 
   return (
-    <div>
+    <div className="app-container">
+
       <Navbar />
 
       <div className="app-layout">
@@ -134,6 +159,31 @@ function AppLayout({ students, setStudents }) {
           />
 
           <Route
+            path="/settings"
+            element={<Settings />}
+          />
+
+          <Route
+            path="/settings/profile"
+            element={<ProfileSettings />}
+          />
+
+          <Route
+            path="/settings/institute"
+            element={<InstituteSettings />}
+          />
+
+          <Route
+            path="/settings/preferences"
+            element={
+              <PreferencesSettings
+                theme={theme}
+                setTheme={setTheme}
+              />
+            }
+          />
+
+          <Route
             path="*"
             element={<Navigate to="/dashboard" replace />}
           />
@@ -141,6 +191,7 @@ function AppLayout({ students, setStudents }) {
         </Routes>
 
       </div>
+
     </div>
   )
 }

@@ -32,7 +32,12 @@ function Sidebar() {
           Add Student
         </li>
 
-        <li>Settings</li>
+        <li
+          className={location.pathname === '/settings' ? 'active' : ''}
+          onClick={() => navigate('/settings')}
+        >
+          Settings
+        </li>
       </ul>
     </aside>
   )

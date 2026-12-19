@@ -248,3 +248,358 @@
   }
 
 }
+
+
+/* =========================
+   SETTINGS PAGE
+========================= */
+
+.settings-page {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+  background-color: #f8f9fc;
+}
+
+.settings-header {
+  margin-bottom: 30px;
+}
+
+.settings-header h2 {
+  font-size: 26px;
+  color: #252b42;
+  margin: 0 0 8px;
+}
+
+.settings-header p {
+  color: #777d90;
+  font-size: 14px;
+  margin: 0;
+}
+
+.settings-content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.settings-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #e8eaf0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.settings-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+}
+
+.settings-card h3 {
+  color: #30364d;
+  font-size: 17px;
+  margin: 0 0 10px;
+}
+
+.settings-card p {
+  color: #777d90;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Responsive Settings Page */
+
+@media (max-width: 768px) {
+  .settings-page {
+    padding: 20px;
+  }
+
+  .settings-content {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .settings-page {
+    padding: 15px;
+  }
+
+  .settings-header h2 {
+    font-size: 22px;
+  }
+
+  .settings-card {
+    padding: 20px;
+  }
+  .settings-card {
+  cursor: pointer;
+}
+}
+
+/* =========================
+   PROFILE SETTINGS
+========================= */
+
+.profile-form {
+  max-width: 600px;
+  margin-top: 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #30364d;
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dfe2eb;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.form-group input:focus {
+  border-color: #8174d9;
+}
+
+.form-group input::placeholder {
+  color: #a0a4b2;
+}
+
+.save-button {
+  padding: 12px 24px;
+  background-color: #8174d9;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.save-button:hover {
+  background-color: #6e60c7;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 480px) {
+  .profile-form {
+    width: 100%;
+  }
+
+  .save-button {
+    width: 100%;
+  }
+}
+.success-message {
+  color: #218838;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 18px;
+}
+
+/* =========================
+   INSTITUTE SETTINGS
+========================= */
+
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dfe2eb;
+  border-radius: 7px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+
+.form-group textarea:focus {
+  border-color: #8174d9;
+}
+
+.form-group textarea::placeholder {
+  color: #a0a4b2;
+}
+
+/* =========================
+   APPLICATION PREFERENCES
+========================= */
+
+.preferences-form {
+  margin-top: 25px;
+}
+
+.preference-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid #e8eaf0;
+}
+
+.preference-group h4 {
+  margin: 0 0 7px;
+  font-size: 15px;
+  color: #30364d;
+}
+
+.preference-group p {
+  margin: 0;
+  font-size: 13px;
+  color: #777d90;
+  line-height: 1.5;
+}
+
+.preference-group select {
+  min-width: 150px;
+  padding: 10px 12px;
+  border: 1px solid #dfe2eb;
+  border-radius: 7px;
+  background-color: #ffffff;
+  color: #30364d;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+}
+
+.preference-group select:focus {
+  border-color: #8174d9;
+}
+
+.preferences-form .save-button {
+  margin-top: 25px;
+}
+
+/* Responsive Preferences */
+
+@media (max-width: 480px) {
+  .preference-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .preference-group select {
+    width: 100%;
+  }
+}
+
+
+/* =================================
+   STUDENTHUB DARK MODE
+================================= */
+
+:root {
+  --app-bg: #f8f9fc;
+  --card-bg: #ffffff;
+  --text-primary: #252b42;
+  --text-secondary: #777d90;
+  --border-color: #e8eaf0;
+  --input-bg: #ffffff;
+}
+
+/* Dark Theme Colors */
+:root[data-theme="dark"] {
+  --app-bg: #171923;
+  --card-bg: #222533;
+  --text-primary: #f1f2f8;
+  --text-secondary: #b0b4c5;
+  --border-color: #383d50;
+  --input-bg: #292e40;
+}
+
+/* Main Application */
+.app-container {
+  min-height: 100vh;
+  background-color: var(--app-bg);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Main Content */
+.settings-page,
+.dashboard,
+.students-page {
+  background-color: var(--app-bg);
+  color: var(--text-primary);
+}
+
+/* Cards */
+.settings-card,
+.dashboard-card,
+.card {
+  background-color: var(--card-bg);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+/* Headings and Text */
+.settings-header h2,
+.settings-card h3,
+.preference-group h4 {
+  color: var(--text-primary);
+}
+
+.settings-header p,
+.settings-card p,
+.preference-group p {
+  color: var(--text-secondary);
+}
+
+/* Forms and Inputs */
+.form-group input,
+.form-group textarea,
+.preference-group select,
+.search-input {
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+/* Tables */
+table {
+  color: var(--text-primary);
+}
+
+th,
+td {
+  border-color: var(--border-color);
+}
+
+th {
+  background-color: var(--card-bg);
+}
+
+td {
+  background-color: var(--card-bg);
+}
+
+/* Smooth Theme Transition */
+.settings-page,
+.settings-card,
+.dashboard,
+.card,
+.sidebar,
+.navbar {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
